@@ -183,6 +183,7 @@ class VisionService : Service(), LifecycleOwner {
     private var nameFlowLastActivityMs = 0L
     private var regPrivacyNoticeSpoken = false
     @Volatile private var regSourceWasFaceMode = false
+    @Volatile private var nameTypedStarted = false
 
     // --- Exclusive Continuous Face Recognition Mode state (SoloFace) ---
     @Volatile private var faceModeActive = false
@@ -1759,6 +1760,7 @@ class VisionService : Service(), LifecycleOwner {
     private fun resetRegState() {
         regStage = RegStage.IDLE
         regSourceWasFaceMode = false
+        nameTypedStarted = false
         pendingRegBitmap?.let { if (!it.isRecycled) it.recycle() }
         pendingRegBitmap = null
         pendingRegCapturedAtMs = 0L
@@ -1796,12 +1798,13 @@ class VisionService : Service(), LifecycleOwner {
     private fun promptForNameInput(fromUnmatchedFaceMode: Boolean = false) {
         val now = SystemClock.elapsedRealtime()
         nameFlowLastActivityMs = now
+        nameTypedStarted = false
         val canShowDialog = uiVisible && powerManager.isInteractive
         if (canShowDialog) {
             onNameDialogState?.invoke(true, null)
             val msgRes = if (fromUnmatchedFaceMode) R.string.face_mode_reg_ask_both else R.string.face_reg_ask_name_both
             say(getString(msgRes), remember = false) {
-                if (regStage == RegStage.AWAITING_NAME) {
+                if (regStage == RegStage.AWAITING_NAME && !nameTypedStarted) {
                     voice.listen(faces.settings.voiceNameTimeoutMs)
                 }
             }
@@ -1816,10 +1819,22 @@ class VisionService : Service(), LifecycleOwner {
         }
     }
 
+    fun onNameTypingActivity() {
+        if (regStage != RegStage.AWAITING_NAME) return
+        val now = SystemClock.elapsedRealtime()
+        nameTypedStarted = true
+        nameFlowLastActivityMs = now
+        pendingRegCapturedAtMs = now
+        modeController.recordInteraction(now)
+        if (voice.listening) voice.stop()
+    }
+
     fun submitTypedName(raw: String) {
         if (regStage != RegStage.AWAITING_NAME || pendingRegBitmap == null) return
         val now = SystemClock.elapsedRealtime()
+        nameTypedStarted = true
         nameFlowLastActivityMs = now
+        pendingRegCapturedAtMs = now
         modeController.recordInteraction(now)
         voice.stop()
 
@@ -1939,10 +1954,17 @@ class VisionService : Service(), LifecycleOwner {
     private fun checkFaceFlowTimeouts(now: Long) {
         if (regStage != RegStage.IDLE && regStage != RegStage.CAPTURING) {
             val bmp = pendingRegBitmap
-            if (bmp == null ||
-                bmp.isRecycled ||
-                now - pendingRegCapturedAtMs >= faces.settings.pendingFaceTtlMs ||
-                now - nameFlowLastActivityMs >= faces.settings.pendingFaceTtlMs
+            if (bmp == null || bmp.isRecycled) {
+                cancelFaceFlow()
+                return
+            }
+            // When the keyboard dialog is open on screen, wait indefinitely for Enter/Save or Cancel.
+            val awaitingKeyboardDialog = regStage == RegStage.AWAITING_NAME &&
+                uiVisible &&
+                powerManager.isInteractive
+            if (!awaitingKeyboardDialog &&
+                (now - pendingRegCapturedAtMs >= faces.settings.pendingFaceTtlMs ||
+                    now - nameFlowLastActivityMs >= faces.settings.pendingFaceTtlMs)
             ) {
                 cancelFaceFlow()
                 return

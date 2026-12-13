@@ -11,7 +11,9 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.text.Editable
 import android.text.InputType
+import android.text.TextWatcher
 import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
@@ -312,10 +314,26 @@ class MainActivity : AppCompatActivity() {
             saveBtn.setOnClickListener {
                 service?.submitTypedName(editText.text?.toString().orEmpty())
             }
+            editText.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+                override fun afterTextChanged(s: Editable?) {
+                    service?.onNameTypingActivity()
+                }
+            })
             editText.setOnEditorActionListener { _, actionId, event ->
-                if (actionId == EditorInfo.IME_ACTION_DONE ||
-                    (event?.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN)
-                ) {
+                val isImeAction = actionId == EditorInfo.IME_ACTION_DONE ||
+                    actionId == EditorInfo.IME_ACTION_GO ||
+                    actionId == EditorInfo.IME_ACTION_SEND ||
+                    actionId == EditorInfo.IME_ACTION_NEXT
+                val isEnterKey = event != null &&
+                    (event.keyCode == KeyEvent.KEYCODE_ENTER || event.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER)
+                val shouldSubmit = if (event == null) {
+                    isImeAction || actionId == EditorInfo.IME_ACTION_UNSPECIFIED
+                } else {
+                    event.action == KeyEvent.ACTION_DOWN && (isImeAction || isEnterKey)
+                }
+                if (shouldSubmit) {
                     service?.submitTypedName(editText.text?.toString().orEmpty())
                     true
                 } else {
