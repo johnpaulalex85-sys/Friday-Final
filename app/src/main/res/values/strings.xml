@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vision Assistant</string>
+
+    <!-- Tool lifecycle & repeat -->
+    <string name="tool_camera_not_ready">The camera is not ready yet.</string>
+    <string name="tool_selected">Selected tool: %1$s. Double tap with two fingers to run.</string>
+    <string name="tool_name_barcode">Barcode and Q R</string>
+    <string name="tool_name_colour">Colour namer</string>
+    <string name="tool_name_label">Label reader</string>
+    <string name="tool_name_currency">Currency</string>
+
+    <!-- Barcode & QR -->
+    <string name="barcode_scanning">Scanning for barcode or Q R code.</string>
+    <string name="barcode_link">Link to %1$s.</string>
+    <string name="barcode_payment">Payment Q R code.</string>
+    <string name="barcode_payment_to">Payment Q R code. Pays %1$s.</string>
+    <string name="barcode_product">Product barcode: %1$s.</string>
+    <string name="barcode_product_named">%1$s. Product barcode: %2$s.</string>
+    <string name="barcode_qr_text">Q R code: %1$s.</string>
+    <string name="barcode_other">Code: %1$s.</string>
+    <string name="barcode_not_found">I can\'t see a code. Move the phone slowly closer.</string>
+
+    <!-- Colour naming -->
+    <string name="colour_checking">Checking colour.</string>
+    <string name="colour_result">It looks like %1$s.</string>
+    <string name="colour_too_dark">Too dark to tell the colour clearly. Turn on a light or move to a brighter place.</string>
+    <string name="colour_torch_on">Low light. Turning on flashlight to check colour.</string>
+
+    <!-- Label reading -->
+    <string name="label_reading">Reading label.</string>
+    <string name="label_expiry">Expiry: %1$s.</string>
+    <string name="label_mfg">Manufacturing: %1$s.</string>
+    <string name="label_batch">Batch: %1$s.</string>
+    <string name="label_mrp">M R P: %1$s.</string>
+    <string name="label_no_date">No expiry or manufacturing date found.</string>
+    <string name="label_disclaimer">Reading may contain mistakes. Please confirm with someone you trust.</string>
+
+    <!-- Currency recognition -->
+    <string name="currency_checking">Checking currency note.</string>
+    <string name="currency_not_installed">Currency recognition is not installed.</string>
+    <string name="currency_result">I think it is a %1$s rupee note.</string>
+    <string name="currency_unclear">I can\'t tell. Hold the note flat, closer to the camera, in good light.</string>
+
+    <!-- Operating modes & alerts -->
+    <string name="mode_face_button">Face mode</string>
+    <string name="mode_text_button">Text mode</string>
+    <string name="mode_walking_button">Walking mode</string>
+    <string name="text_mode_banner">Text Recognition Mode (All other processes paused)</string>
+    <string name="text_mode_read_again">Read Again</string>
+    <string name="text_mode_stop">Stop Text Mode</string>
+    <string name="text_mode_starting">Text mode only. Other alerts paused. Reading text.</string>
+    <string name="text_mode_listening_hint">Point at text to read, or say stop.</string>
+    <string name="face_mode_banner">Face Recognition Mode (Other processes paused)</string>
+    <string name="face_mode_identify_again">Identify Again</string>
+    <string name="face_mode_stop">Stop Face Mode</string>
+    <string name="face_mode_listening_hint">Point at a person to identify, or say stop.</string>
+    <string name="face_mode_registering_unmatched">Face not matched. Enter a name to register.</string>
+    <string name="face_mode_reg_cancelled_cooldown">Registration cancelled. Tap Identify Again to register.</string>
+    <string name="face_mode_reg_ask_both">Face not matched. Say the name after the beep, or type it on the screen.</string>
+    <string name="face_mode_reg_ask_voice_only">Face not matched. Screen is off. Say the name after the beep.</string>
+
+    <!-- Face registration & guidance -->
+    <string name="face_model_missing">Face recognition needs the mobilefacenet model file in the app assets.</string>
+    <string name="face_reg_start">Face registration. Alerts are paused.</string>
+    <string name="face_reg_privacy_notice">Tell the person you are saving their face.</string>
+    <string name="face_reg_ask_pose_intro">Ask the person to face you, about one metre away.</string>
+    <string name="face_reg_no_face">I cannot see a face. Point the camera at the person.</string>
+    <string name="face_reg_two_faces">I see two faces. Ask the other person to step out of view.</string>
+    <string name="face_reg_too_far">Move closer.</string>
+    <string name="face_reg_too_near">Move back a little.</string>
+    <string name="face_reg_off_left">Turn the phone slightly left.</string>
+    <string name="face_reg_off_right">Turn the phone slightly right.</string>
+    <string name="face_reg_off_vertical">Keep the face centred in the screen.</string>
+    <string name="face_reg_too_dark_torch">Too dark. I turned the torch on.</string>
+    <string name="face_reg_too_dark_move">Too dark. Move to brighter light.</string>
+    <string name="face_reg_too_bright">Too bright. Step out of direct light.</string>
+    <string name="face_reg_blurry">Hold steady. The image is blurry.</string>
+    <string name="face_reg_eyes_closed">Ask the person to open their eyes.</string>
+    <string name="face_reg_head_turned">Ask the person to look straight at the phone.</string>
+    <string name="face_reg_hold_still">Face found. Hold still.</string>
+    <string name="face_reg_sample_progress">Sample %1$d of %2$d.</string>
+    <string name="face_reg_turn_left">Now ask the person to turn the head a little to the left.</string>
+    <string name="face_reg_turn_right">Now ask the person to turn the head a little to the right.</string>
+    <string name="face_reg_done_capturing">Good. I have the face. Now the name.</string>
+    <string name="face_reg_ask_name_both">Say the name after the beep, or type it on the screen.</string>
+    <string name="face_reg_ask_name_voice_only">Screen is off. Say the name after the beep.</string>
+    <string name="face_reg_heard_name">I heard %1$s. Say yes to save, or say the name again.</string>
+    <string name="face_reg_confirm_save">Save this face as %1$s? Say yes or no.</string>
+    <string name="face_reg_spelled">That is spelled %1$s. Say yes to save, or say the name again.</string>
+    <string name="face_reg_already_exists">%1$s is already saved. Say add to add more samples, or say a different name.</string>
+    <string name="face_reg_saved">%1$s saved with %2$d face samples. Say who is this to test.</string>
+    <string name="face_reg_cancelled">Cancelled. Nothing was saved.</string>
+    <string name="face_reg_name_empty">Please say or type a name.</string>
+    <string name="face_reg_name_too_long">Name is too long. Use up to 40 characters.</string>
+    <string name="face_reg_name_invalid_chars">Use only letters, spaces, hyphens and apostrophes.</string>
+    <string name="face_reg_name_tries_exceeded">Too many invalid names. Cancelled.</string>
+
+    <!-- Typed name dialog -->
+    <string name="face_dialog_title">Save face</string>
+    <string name="face_dialog_hint">Person\'s name</string>
+    <string name="face_dialog_save">Save</string>
+    <string name="face_dialog_cancel">Cancel</string>
+    <string name="face_dialog_open_announcement">Name dialog open. Type the person\'s name or say it after the beep.</string>
+
+    <!-- Face recognition & management -->
+    <string name="face_recog_scanning">Scanning. Hold the phone steady.</string>
+    <string name="face_recog_none_saved">No faces are saved yet. Say remember face.</string>
+    <string name="face_recog_no_face">I do not see a face. Move closer.</string>
+    <string name="face_recog_unknown_ahead">Unknown person ahead. Say remember face to save them.</string>
+    <string name="face_recog_unknown_zone">Unknown person on your %1$s.</string>
+    <string name="face_recog_sure_ahead">%1$s ahead.</string>
+    <string name="face_recog_sure_zone">%1$s on your %2$s.</string>
+    <string name="face_recog_possible_ahead">I think this is %1$s.</string>
+    <string name="face_recog_possible_zone">I think this is %1$s on your %2$s.</string>
+    <string name="face_who_known_none">No faces are saved yet. Say remember face.</string>
+    <string name="face_who_known_list">I know %1$d %2$s: %3$s.</string>
+    <string name="face_forget_confirm">Forget %1$s? Say yes or no.</string>
+    <string name="face_forget_unknown">I do not know anyone called %1$s.</string>
+    <string name="face_forget_done">Forgot %1$s.</string>
+    <string name="face_forget_all_confirm_1">Forget all saved faces? Say yes to confirm.</string>
+    <string name="face_forget_all_confirm_2">Are you sure? Say yes again to delete all faces.</string>
+    <string name="face_forget_all_done">All saved faces deleted.</string>
+    <string name="face_store_corrupted">Saved face data was damaged and has been reset.</string>
+    <string name="face_store_model_changed">Face model changed. Please register faces again.</string>
+</resources>

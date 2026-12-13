@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#000000</color>
+    <color name="box_normal">#00E676</color>
+    <color name="box_hazard_amber">#FFB300</color>
+    <color name="box_danger">#FF1744</color>
+    <color name="box_danger_fill">#40FF1744</color>
+    <color name="box_danger_label">#D50000</color>
+</resources>

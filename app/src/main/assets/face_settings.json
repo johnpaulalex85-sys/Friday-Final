@@ -1,0 +1,13 @@
+{
+  "t_accept": 0.60,
+  "t_reject": 0.45,
+  "margin": 0.05,
+  "reg_target_samples": 6,
+  "reg_min_capture_ms": 3500,
+  "reg_max_samples_per_person": 10,
+  "reg_min_face_width_ratio": 0.25,
+  "recog_min_face_width_ratio": 0.15,
+  "min_laplacian_variance": 35.0,
+  "min_face_luma": 60.0,
+  "max_face_luma": 200.0
+}
